@@ -1,8 +1,13 @@
 # CampusBazaar
 
-A marketplace for VIT students to buy, sell and rent things within campus: second-hand products, rentals, study notes and food. Sign-up is limited to `@vitstudent.ac.in` and `@vit.ac.in` email addresses, so everyone you deal with is a verified student.
+**A marketplace for VIT students to buy, sell and rent things on campus: second-hand products, rentals, study notes and food.**
 
-Live demo: https://campusbaazaaar.netlify.app/
+[![Live site](https://img.shields.io/badge/Live_site-f07a22?style=for-the-badge)](https://campusbaazaaar.netlify.app/)
+![React 19](https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-1c1c1c?style=for-the-badge&logo=supabase)
+
+Sign-up is limited to `@vitstudent.ac.in` email addresses, so buyers and sellers are fellow students.
 
 ## Features
 
@@ -25,32 +30,40 @@ Live demo: https://campusbaazaaar.netlify.app/
 - Cloudinary for image uploads
 - Deployed on Netlify
 
+## How it works
+
+- **Access rules live in the database.** Postgres row-level security decides who can read or change each row, so the rules don't depend on the browser.
+- **Sign-up is checked twice.** The app checks the email domain, and a database trigger rejects other domains.
+- **Bans apply to writes.** Database policies stop banned users from creating or editing listings.
+- **Chat and notifications are live**, using Supabase Realtime.
+
 ## Getting started
 
-Requirements: Node.js 22 and a Supabase project.
+You need Node.js 22, a [Supabase](https://supabase.com) project and a [Cloudinary](https://cloudinary.com) account.
 
-```bash
-git clone https://github.com/anuskaavinashsingh2025-ship-it/CampusBazaar.git
-cd CampusBazaar
-npm install
-```
+1. Clone the repo and install the packages:
 
-Create a `.env` file in the project root:
+   ```bash
+   git clone https://github.com/anuskaavinashsingh2025-ship-it/CampusBazaar.git
+   cd CampusBazaar
+   npm install
+   ```
 
-```env
-VITE_SUPABASE_URL=
-VITE_SUPABASE_PUBLISHABLE_KEY=
-VITE_SUPABASE_PROJECT_ID=
-SUPABASE_URL=
-SUPABASE_PUBLISHABLE_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-```
+2. Copy the example settings, then fill in your Supabase values:
 
-Apply the database migrations in `supabase/migrations` to your project (for example with `supabase db push`), then start the dev server:
+   ```bash
+   cp .env.example .env
+   ```
 
-```bash
-npm run dev
-```
+3. Run the SQL files in `supabase/migrations` against your Supabase project, in filename order.
+
+4. In `src/lib/cloudinary-upload.ts`, set `CLOUD_NAME` and `UPLOAD_PRESET` to your own Cloudinary cloud and unsigned upload preset.
+
+5. Start the app:
+
+   ```bash
+   npm run dev
+   ```
 
 ## Scripts
 
@@ -74,5 +87,5 @@ supabase/
 
 ## Authors
 
-- Anuska Singh
+- [Anuska Singh](https://github.com/anuskaavinashsingh2025-ship-it)
 - Alok
